@@ -1,0 +1,10 @@
+{
+  "name": "grokpretab",
+  "version": "1.0.4",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that interprets tab audio in real time via xAI Grok Voice.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

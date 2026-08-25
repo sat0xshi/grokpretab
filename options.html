@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grokpretab — オプション</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+    <style>
+      body {
+        max-width: 40rem;
+        margin: 0 auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 1.6rem 1.2rem 2.5rem;
+      }
+      h2 {
+        margin: 1.6rem 0 0.4rem;
+        font-size: 0.95rem;
+      }
+      .lead { margin: 0.25rem 0 0.8rem; color: var(--muted); }
+      .stack { display: flex; flex-direction: column; gap: 0.55rem; }
+      .field.wide { grid-template-columns: 7.2rem minmax(0, 1fr); }
+      .ok { color: var(--ok); font-size: 12px; }
+      .warn-box {
+        background: #fff6e8;
+        border: 1px solid #f0d2a0;
+        color: #7a4d00;
+        padding: 0.65rem 0.75rem;
+        border-radius: 0.45rem;
+        font-size: 12.5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Grokpretab の設定</h1>
+        <p class="tag">xAI Grok Voice でタブ音声を通訳する</p>
+      </div>
+    </header>
+
+    <p class="lead">
+      API キーはこのブラウザの <code>chrome.storage.local</code> にだけ保存し、
+      一時トークンの発行（<code>https://api.x.ai/v1/realtime/client_secrets</code>）に使います。
+    </p>
+
+    <div class="warn-box">
+      <b>SuperGrok / Grok アプリの契約は API キーではありません。</b>
+      キーは <a href="https://console.x.ai" target="_blank" rel="noreferrer">console.x.ai</a>
+      で発行してください。チャット画面にログインできるだけでは、この拡張は動きません。
+    </div>
+
+    <h2>始める前に</h2>
+    <section class="card stack">
+      <label class="field wide">
+        <span>xAI API キー</span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="xai-..." />
+      </label>
+      <div class="actions">
+        <button id="saveKey" class="primary" type="button">キーを保存</button>
+        <button id="testKey" class="ghost" type="button">キーを確認</button>
+      </div>
+      <p id="keyStatus" class="note" hidden></p>
+    </section>
+
+    <h2>通訳の既定値</h2>
+    <section class="card stack">
+      <label class="field">
+        <span>翻訳先</span>
+        <select id="targetLanguage"></select>
+      </label>
+      <label class="field">
+        <span>声</span>
+        <select id="voice"></select>
+      </label>
+      <label class="field range">
+        <span>元音声の音量</span>
+        <input type="range" id="duckLevel" min="0" max="100" step="5" />
+        <output id="duckLevelOut"></output>
+      </label>
+      <label class="field range">
+        <span>字幕の大きさ</span>
+        <input type="range" id="captionSize" min="16" max="64" step="2" />
+        <output id="captionSizeOut"></output>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="tabCaptions" />
+        <span>ページに字幕を重ねる</span>
+      </label>
+    </section>
+
+    <h2>使い方</h2>
+    <section class="card">
+      <ol class="lead" style="margin:0;padding-inline-start:1.2rem;color:inherit">
+        <li>上に xAI API キーを貼る</li>
+        <li>通訳したい動画タブを開く</li>
+        <li>ツールバーの Grokpretab アイコンをクリックする（このクリックがタブ音声の許可）</li>
+        <li>サイドパネルで Start</li>
+      </ol>
+    </section>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

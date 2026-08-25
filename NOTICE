@@ -1,0 +1,18 @@
+Grokpretab
+Copyright 2026 Grokpretab contributors
+
+This product is a derivative of Interpretab
+  https://github.com/kazunori279/interpretab
+Copyright the Interpretab authors, including the copyright notice
+from that repository (Copyright 2025 Google LLC).
+Licensed under the Apache License, Version 2.0.
+
+Grokpretab keeps Interpretab's Manifest V3 tab-capture / offscreen /
+side-panel switchboard, PCM AudioWorklets, page caption overlay, and
+tab-title marker. Those files were modified for xAI Grok Voice.
+
+Grokpretab does not include Interpretab's Gemini Live WebSocket client,
+Gemini host permissions, or Gemini API key field. The only remote host
+is https://api.x.ai/*.
+
+For the license text, see LICENSE.

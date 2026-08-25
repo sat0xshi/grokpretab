@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grokpretab</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Grokpretab</h1>
+        <p class="tag">タブ音声 → Grok Voice 通訳</p>
+      </div>
+      <div class="status">
+        <span id="statusDot" class="dot disconnected"></span>
+        <span id="statusText">待機中</span>
+      </div>
+    </header>
+
+    <div id="error" class="banner error" hidden></div>
+    <div id="nextStep" class="banner" hidden></div>
+    <div id="elsewhereNote" class="banner" hidden></div>
+    <div id="captionNote" class="note warn" hidden></div>
+
+    <section class="card">
+      <label class="field">
+        <span>翻訳先</span>
+        <select id="targetLanguage"></select>
+      </label>
+      <label class="field">
+        <span>声</span>
+        <select id="voice"></select>
+      </label>
+      <label class="field range">
+        <span>元音声の音量（通訳中）</span>
+        <input type="range" id="duckLevel" min="0" max="100" step="5" />
+        <output id="duckLevelOut"></output>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="tabCaptions" />
+        <span>ページに字幕を重ねる</span>
+      </label>
+    </section>
+
+    <section class="actions">
+      <button id="toggle" class="primary" type="button">Start</button>
+      <button id="soundMute" class="ghost" type="button" aria-pressed="false">通訳音声オン</button>
+    </section>
+
+    <p class="hint">
+      通訳したいタブでツールバーアイコンをクリックしてから Start。
+      キーは <a id="optionsLink" href="#">オプション</a> に貼ります。
+    </p>
+
+    <section id="transcript" class="transcript" aria-live="polite"></section>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
